@@ -1,0 +1,24 @@
+import time
+
+def animate_line(text, delay=0.08):
+    for c in text:
+        print(c, end='', flush=True)
+        time.sleep(delay)
+    print()
+
+lyrics = [
+    ("Él llegó conmigo y conmigo se va", 5.0),
+    ("Sus ojos son míos, eso no va a cambiar 👀❤️", 4.0),
+    ("Me quiere a mí y no importan las demás 💖", 3.0),
+    ("No, no, no, no, no, no, no, no, no 😤🚫", 5.0),
+    ("Él llegó conmigo y conmigo se va", 5.0),
+    ("Sus ojos son míos, eso no va a cambiar 👀❤️", 4.0),
+    ("Me quiere a mí y no importan las demás 💖", 3.0),
+    ("No, no, no, no, no, no, no, no, no 😤🚫", 5.0)
+]
+
+start_time = time.time()
+for line, lyric_time in lyrics:
+    while time.time() - start_time < lyric_time:
+        time.sleep(0.01)  # Reduced sleep for better timing
+    animate_line(line, delay=0.09)
